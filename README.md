@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Asyraf Arif — Portfolio Website
 
-## Getting Started
+Personal portfolio built with **Next.js 16 · React 19 · Tailwind CSS v4 · TypeScript**.
+Deploys free on **Vercel** with automatic HTTPS and auto-deploys on every push.
 
-First, run the development server:
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install     # first time only
+npm run dev     # → http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Updating your content (no coding knowledge needed)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Almost everything lives in **one file**: [`src/data.ts`](src/data.ts)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What you want to change     | Where in `data.ts` |
+| --------------------------- | ------------------ |
+| Name, email, phone, location | `personal`         |
+| Highlight numbers in hero    | `stats`            |
+| About me paragraphs         | `about`            |
+| Work experience             | `experience`        |
+| Projects                    | `projects`          |
+| Skills groups               | `skillGroups`       |
+| Education                   | `education`         |
 
-## Learn More
+Extra notes:
 
-To learn more about Next.js, take a look at the following resources:
+- **Your CV (resume PDF)**: replace `public/Asyraf-Arif-Resume-2026.pdf` with your
+  latest resume. If you rename it, also update `personal.resume` in `data.ts`.
+- **GitHub / LinkedIn buttons**: set `github` and `linkedin` in `data.ts` once you
+  have your profile URLs.
+- **Colors**: accent colors are `indigo` / `cyan` Tailwind classes inside
+  `src/components/*`; page background tokens are in `src/app/globals.css`.
+- **SEO title & description**: `src/app/layout.tsx` (`metadata` export).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+After editing, preview with `npm run dev` — or just commit and push; the live
+site rebuilds itself automatically.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deploying to the web (free, ±5 minutes)
 
-## Deploy on Vercel
+1. **Push this project to GitHub** (create an empty repo first at
+   https://github.com/new — name it `portfolio`, no README):
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   git add -A
+   git commit -m "Update portfolio"
+   git remote add origin https://github.com/<your-username>/portfolio.git
+   git push -u origin main
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. **Import into Vercel**:
+   - Go to https://vercel.com/new and sign in with GitHub.
+   - Pick the `portfolio` repo → click **Deploy**.
+   - Live at `https://<your-username>.vercel.app` within a minute.
+
+3. **Custom domain (optional)** — Vercel → your project → *Settings → Domains* →
+   add your domain and follow the DNS instructions.
+
+## Project structure
+
+```text
+├── public/                          # static files
+│   └── Asyraf-Arif-Resume-2026.pdf  # downloadable CV
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx               # site shell, SEO metadata, dark-mode bootstrap
+│   │   ├── page.tsx                 # assembles all sections
+│   │   └── globals.css              # theme tokens & global styles
+│   ├── components/                  # one file per section
+│   │   ├── Navbar.tsx               # sticky nav, dark/light toggle, mobile menu
+│   │   ├── Hero.tsx                 # intro, badges, stats, CTA buttons
+│   │   ├── About.tsx  Experience.tsx  Projects.tsx
+│   │   ├── Skills.tsx  Education.tsx  Contact.tsx
+│   │   ├── Footer.tsx  Reveal.tsx  SectionHeading.tsx  Icons.tsx
+│   └── data.ts                      # ← ALL portfolio content lives here
+└── package.json
+```
